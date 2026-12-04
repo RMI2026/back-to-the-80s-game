@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: back-to-the-80s-executive-showdown
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST_KEY
+        sync: false
+      - key: TEAM_PIN
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: trivia-data
+      mountPath: /var/data
+      sizeGB: 1

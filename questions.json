@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "round": "1 - Music",
+    "difficulty": "Easy",
+    "type": "audio",
+    "question": "Who released the 1982 album Thriller?",
+    "choices": [
+      "Prince",
+      "Michael Jackson",
+      "Lionel Richie",
+      "George Michael"
+    ],
+    "correct": 1,
+    "answer": "Michael Jackson",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/biography/Michael-Jackson"
+  },
+  {
+    "id": 2,
+    "round": "1 - Music",
+    "difficulty": "Easy",
+    "type": "text",
+    "question": "Which duo sang Wake Me Up Before You Go-Go?",
+    "choices": [
+      "Wham!",
+      "Duran Duran",
+      "Tears for Fears",
+      "Pet Shop Boys"
+    ],
+    "correct": 0,
+    "answer": "Wham!",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Wham"
+  },
+  {
+    "id": 3,
+    "round": "1 - Music",
+    "difficulty": "Medium",
+    "type": "audio",
+    "question": "Which Filipino band released the song Salamat in 1989?",
+    "choices": [
+      "The Dawn",
+      "Rivermaya",
+      "Eraserheads",
+      "True Faith"
+    ],
+    "correct": 0,
+    "answer": "The Dawn",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://music.apple.com/us/song/1841466288"
+  },
+  {
+    "id": 4,
+    "round": "1 - Music",
+    "difficulty": "Medium",
+    "type": "text",
+    "question": "Which singer recorded the 1980s OPM hit Di Bale Na Lang?",
+    "choices": [
+      "Rico J. Puno",
+      "Gary Valenciano",
+      "Martin Nievera",
+      "Hajji Alejandro"
+    ],
+    "correct": 1,
+    "answer": "Gary Valenciano",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://en.wikipedia.org/wiki/Gary_Valenciano_discography"
+  },
+  {
+    "id": 5,
+    "round": "1 - Music",
+    "difficulty": "Medium",
+    "type": "audio",
+    "question": "Who sang the 1985 hit Take On Me?",
+    "choices": [
+      "A-ha",
+      "Europe",
+      "Bon Jovi",
+      "INXS"
+    ],
+    "correct": 0,
+    "answer": "A-ha",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/a-ha"
+  },
+  {
+    "id": 6,
+    "round": "2 - Movies",
+    "difficulty": "Easy",
+    "type": "text",
+    "question": "What car was used as the time machine in Back to the Future (1985)?",
+    "choices": [
+      "Ferrari",
+      "DeLorean",
+      "Porsche 911",
+      "Ford Mustang"
+    ],
+    "correct": 1,
+    "answer": "DeLorean",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Back-to-the-Future"
+  },
+  {
+    "id": 7,
+    "round": "2 - Movies",
+    "difficulty": "Easy",
+    "type": "video",
+    "question": "Who played Maverick in Top Gun (1986)?",
+    "choices": [
+      "Val Kilmer",
+      "Tom Cruise",
+      "Harrison Ford",
+      "Kevin Bacon"
+    ],
+    "correct": 1,
+    "answer": "Tom Cruise",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Top-Gun"
+  },
+  {
+    "id": 8,
+    "round": "2 - Movies",
+    "difficulty": "Medium",
+    "type": "video",
+    "question": "Which 1984 Filipino film featured Aga Muhlach as Adie?",
+    "choices": [
+      "Bagets",
+      "Hotshots",
+      "Working Girls",
+      "P.S. I Love You"
+    ],
+    "correct": 0,
+    "answer": "Bagets",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.rottentomatoes.com/m/bagets/cast-and-crew"
+  },
+  {
+    "id": 9,
+    "round": "2 - Movies",
+    "difficulty": "Medium",
+    "type": "progressive",
+    "question": "Who starred as Dorina in the 1985 film Bituing Walang Ningning?",
+    "choices": [
+      "Vilma Santos",
+      "Sharon Cuneta",
+      "Nora Aunor",
+      "Maricel Soriano"
+    ],
+    "correct": 1,
+    "answer": "Sharon Cuneta",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.deped.gov.ph/wp-content/uploads/2018/10/DA_s2015_243.pdf"
+  },
+  {
+    "id": 10,
+    "round": "2 - Movies",
+    "difficulty": "Medium",
+    "type": "text",
+    "question": "Which 1982 film features an alien trying to phone home?",
+    "choices": [
+      "Cocoon",
+      "E.T.",
+      "Short Circuit",
+      "The Last Starfighter"
+    ],
+    "correct": 1,
+    "answer": "E.T.",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/ET-the-Extra-Terrestrial"
+  },
+  {
+    "id": 11,
+    "round": "3 - Icons & TV",
+    "difficulty": "Easy",
+    "type": "image",
+    "question": "Which singer was famously known as the Material Girl?",
+    "choices": [
+      "Cyndi Lauper",
+      "Madonna",
+      "Tina Turner",
+      "Cher"
+    ],
+    "correct": 1,
+    "answer": "Madonna",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/biography/Madonna-American-singer-and-actress"
+  },
+  {
+    "id": 12,
+    "round": "3 - Icons & TV",
+    "difficulty": "Medium",
+    "type": "text",
+    "question": "Who hosted the Philippine variety show Thats Entertainment in 1986?",
+    "choices": [
+      "German Moreno",
+      "Willie Revillame",
+      "Randy Santiago",
+      "Joey de Leon"
+    ],
+    "correct": 0,
+    "answer": "German Moreno",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.pep.ph/peptionary/147046/that-s-entertainment-cast-a4495-a2670-20191028-lfrm2"
+  },
+  {
+    "id": 13,
+    "round": "3 - Icons & TV",
+    "difficulty": "Medium",
+    "type": "progressive",
+    "question": "Which Filipino children's show debuted in 1985?",
+    "choices": [
+      "Sineskwela",
+      "Batibot",
+      "Hiraya Manawari",
+      "Math-Tinik"
+    ],
+    "correct": 1,
+    "answer": "Batibot",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://en.wikipedia.org/wiki/Batibot"
+  },
+  {
+    "id": 14,
+    "round": "3 - Icons & TV",
+    "difficulty": "Easy",
+    "type": "image",
+    "question": "Which animated hero shouted I have the power?",
+    "choices": [
+      "He-Man",
+      "ThunderCats Lion-O",
+      "Optimus Prime",
+      "Voltron"
+    ],
+    "correct": 0,
+    "answer": "He-Man",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/He-Man"
+  },
+  {
+    "id": 15,
+    "round": "3 - Icons & TV",
+    "difficulty": "Medium",
+    "type": "image",
+    "question": "Which actor played Captain Picard when Star Trek: TNG began in 1987?",
+    "choices": [
+      "William Shatner",
+      "Patrick Stewart",
+      "Leonard Nimoy",
+      "Richard Dean Anderson"
+    ],
+    "correct": 1,
+    "answer": "Patrick Stewart",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Star-Trek-The-Next-Generation"
+  },
+  {
+    "id": 16,
+    "round": "4 - Toys & Tech",
+    "difficulty": "Easy",
+    "type": "image",
+    "question": "What puzzle toy has six colored faces that rotate?",
+    "choices": [
+      "Etch A Sketch",
+      "Rubiks Cube",
+      "Simon",
+      "Slinky"
+    ],
+    "correct": 1,
+    "answer": "Rubiks Cube",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Rubiks-Cube"
+  },
+  {
+    "id": 17,
+    "round": "4 - Toys & Tech",
+    "difficulty": "Easy",
+    "type": "progressive",
+    "question": "What did a Sony Walkman originally play?",
+    "choices": [
+      "VHS tapes",
+      "Cassette tapes",
+      "DVDs",
+      "MiniDiscs"
+    ],
+    "correct": 1,
+    "answer": "Cassette tapes",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/sonyhistory-e.html"
+  },
+  {
+    "id": 18,
+    "round": "4 - Toys & Tech",
+    "difficulty": "Medium",
+    "type": "image",
+    "question": "Which yellow arcade character debuted in 1980?",
+    "choices": [
+      "Q*bert",
+      "Pac-Man",
+      "Kirby",
+      "Sonic"
+    ],
+    "correct": 1,
+    "answer": "Pac-Man",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Pac-Man"
+  },
+  {
+    "id": 19,
+    "round": "4 - Toys & Tech",
+    "difficulty": "Medium",
+    "type": "puzzle",
+    "question": "What was the common home-video tape format of the 1980s?",
+    "choices": [
+      "Blu-ray",
+      "VHS",
+      "DVD",
+      "USB"
+    ],
+    "correct": 1,
+    "answer": "VHS",
+    "duration": 30,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/technology/videocassette-recorder"
+  },
+  {
+    "id": 20,
+    "round": "4 - Toys & Tech",
+    "difficulty": "Medium",
+    "type": "puzzle",
+    "question": "Which Nintendo game featured Mario rescuing Princess Toadstool?",
+    "choices": [
+      "Super Mario Bros.",
+      "Metroid",
+      "Tetris",
+      "Duck Hunt"
+    ],
+    "correct": 0,
+    "answer": "Super Mario Bros.",
+    "duration": 30,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Super-Mario-Bros"
+  },
+  {
+    "id": 21,
+    "round": "5 - Final Showdown",
+    "difficulty": "Hard",
+    "type": "puzzle",
+    "question": "What year did the Philippine TV show Thats Entertainment premiere?",
+    "choices": [
+      "1982",
+      "1984",
+      "1986",
+      "1988"
+    ],
+    "correct": 2,
+    "answer": "1986",
+    "duration": 30,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.pep.ph/peptionary/147046/that-s-entertainment-cast-a4495-a2670-20191028-lfrm2"
+  },
+  {
+    "id": 22,
+    "round": "5 - Final Showdown",
+    "difficulty": "Hard",
+    "type": "puzzle",
+    "question": "Who played Lavinia in Bituing Walang Ningning (1985)?",
+    "choices": [
+      "Cherie Gil",
+      "Gloria Diaz",
+      "Lorna Tolentino",
+      "Hilda Koronel"
+    ],
+    "correct": 0,
+    "answer": "Cherie Gil",
+    "duration": 30,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://en.wikipedia.org/wiki/Bituing_Walang_Ningning_(film)"
+  },
+  {
+    "id": 23,
+    "round": "5 - Final Showdown",
+    "difficulty": "Medium",
+    "type": "text",
+    "question": "Which band had the 1980s hit Sweet Child O Mine?",
+    "choices": [
+      "Def Leppard",
+      "Guns N Roses",
+      "Aerosmith",
+      "Van Halen"
+    ],
+    "correct": 1,
+    "answer": "Guns N Roses",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Guns-N-Roses"
+  },
+  {
+    "id": 24,
+    "round": "5 - Final Showdown",
+    "difficulty": "Hard",
+    "type": "text",
+    "question": "What year did the first Back to the Future film come out?",
+    "choices": [
+      "1983",
+      "1984",
+      "1985",
+      "1987"
+    ],
+    "correct": 2,
+    "answer": "1985",
+    "duration": 20,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/topic/Back-to-the-Future"
+  },
+  {
+    "id": 25,
+    "round": "5 - Final Showdown",
+    "difficulty": "Hard",
+    "type": "puzzle",
+    "question": "Which artist released the song Girls Just Want to Have Fun in 1983?",
+    "choices": [
+      "Debbie Gibson",
+      "Cyndi Lauper",
+      "Belinda Carlisle",
+      "Pat Benatar"
+    ],
+    "correct": 1,
+    "answer": "Cyndi Lauper",
+    "duration": 30,
+    "mediaUrl": "",
+    "mediaStart": 0,
+    "clues": [],
+    "source": "https://www.britannica.com/biography/Cyndi-Lauper"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name":"back-to-the-80s-executive-showdown",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Three-team real-time retro trivia game with server-enforced buzzers",
+  "scripts":{"start":"node server.js","test":"node test.js"},
+  "engines":{"node":">=18"}
+}

@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const testData=fs.mkdtempSync(path.join(os.tmpdir(),'eighties-test-'));
+const host='test-host-password',pin='7777',port='31977',base=`http://127.0.0.1:${port}`;
+let proc=spawn(process.execPath,['server.js'],{env:{...process.env,PORT:port,HOST_KEY:host,TEAM_PIN:pin,DATA_DIR:testData},stdio:['ignore','pipe','pipe']});
+const req=async(route,body,extra={})=>{const r=await fetch(base+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...extra},body:body?JSON.stringify(body):undefined});const v=await r.json();return {status:r.status,v}};
+const cmd=(action,props={})=>req('/api/host',{action,...props},{'x-host-key':host});
+(async()=>{try{
+  for(let i=0;i<70;i++){try{await fetch(base+'/');break}catch{await new Promise(r=>setTimeout(r,80))}}
+  assert.equal((await req('/api/state')).v.total,25);
+  assert.equal((await req('/api/host',{action:'start'})).status,401);
+  await cmd('resetGame');await cmd('resetSeats');
+  const caps=await Promise.all([1,2,3].map(team=>req('/api/join',{team,pin})));
+  assert(caps.every(x=>x.status===200));
+  const tokens=caps.map(x=>x.v.token);
+  assert.equal((await cmd('start')).v.phase,'question');
+  assert.equal((await cmd('open')).v.phase,'buzz');
+  const buzzes=await Promise.all([1,2,3].map((t,i)=>req('/api/buzz',{}, {Authorization:'Bearer '+tokens[i]})));
+  assert.equal(buzzes.filter(x=>x.status===200).length,1,'exactly one accepted buzz');
+  const winner=buzzes.findIndex(x=>x.status===200)+1;
+  assert.equal((await req('/api/state')).v.winner,winner);
+  let v=(await cmd('wrong')).v;assert.equal(v.phase,'buzz');assert.deepEqual(v.locked,[winner]);
+  assert.equal((await req('/api/buzz',{}, {Authorization:'Bearer '+tokens[winner-1]})).status,409);
+  const second=[1,2,3].find(t=>t!==winner),third=[1,2,3].find(t=>t!==winner&&t!==second);
+  assert.equal((await req('/api/buzz',{}, {Authorization:'Bearer '+tokens[second-1]})).status,200);
+  v=(await cmd('correct')).v;assert.equal(v.scores[second-1],100);assert.equal(v.phase,'result');
+  v=(await cmd('next')).v;assert.equal(v.questionIndex,1);assert.equal(v.phase,'question');
+  assert.equal((await req('/api/state')).v.question.correct,null,'public state hides answer before reveal');
+  const admin=(await req('/api/state',null,{'x-host-key':host})).v;assert.equal(admin.questions.length,25);
+  console.log('PASS: 25 imported questions, host authentication, three team join, atomic buzz lockout, no second attempt, steal, scoring, next question, hidden answers.');
+}catch(e){console.error(e);process.exitCode=1}finally{proc.kill('SIGTERM');fs.rmSync(testData,{recursive:true,force:true})}})();
