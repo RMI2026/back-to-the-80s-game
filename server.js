@@ -14,22 +14,23 @@ const stateFile=path.join(DIR,'game-state.json');
 const readJson=(p,fallback)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch{return fallback}};
 let questions=readJson(qsFile,[]);
 let s=readJson(stateFile,null)||freshState();
+if(!s.soundCue)s.soundCue={id:0,kind:''};
 let sessions=new Map();
 let streams=new Set();
-function freshState(){return {questionIndex:0,phase:'lobby',scores:[0,0,0],winner:null,locked:[],deadline:null,answerRevealed:false,teamNames:['Team 1','Team 2','Team 3'],seats:[null,null,null],history:[],settings:{correctPoints:100,finalPoints:200,graceSeconds:5}}}
+function freshState(){return {questionIndex:0,phase:'lobby',scores:[0,0,0],winner:null,locked:[],deadline:null,answerRevealed:false,teamNames:['Team 1','Team 2','Team 3'],seats:[null,null,null],history:[],soundCue:{id:0,kind:''},settings:{correctPoints:100,finalPoints:200,graceSeconds:5}}}
 function save(){fs.writeFileSync(stateFile,JSON.stringify(s,null,2));}
 function broadcast(){save();let out=JSON.stringify(view(false));for(let res of [...streams]){try{res.write('data: '+out+'\n\n')}catch{streams.delete(res)}}}
 function isHost(req){return req.headers['x-host-key']===HOST_KEY}
 function getToken(req){const h=req.headers.authorization||'';return h.startsWith('Bearer ')?h.slice(7):''}
 function isTeam(req){const token=getToken(req);const t=sessions.get(token)||(s.seats.indexOf(token)+1);return t&&s.seats[t-1]===token?t:null}
 function question(){return questions[s.questionIndex]||null}
-function view(admin){const q=question();return {questionIndex:s.questionIndex,total:questions.length,phase:s.phase,scores:s.scores,winner:s.winner,locked:s.locked,deadline:s.deadline,answerRevealed:s.answerRevealed,teamNames:s.teamNames,teamConnected:s.seats.map(Boolean),settings:s.settings,question:q?(admin||s.answerRevealed?q:{...q,correct:null,answer:null,source:null}):null,questions:admin?questions:undefined,history:admin?s.history:undefined}}
+function view(admin){const q=question();return {questionIndex:s.questionIndex,total:questions.length,phase:s.phase,scores:s.scores,winner:s.winner,locked:s.locked,deadline:s.deadline,answerRevealed:s.answerRevealed,teamNames:s.teamNames,teamConnected:s.seats.map(Boolean),settings:s.settings,soundCue:s.soundCue,question:q?(admin||s.answerRevealed?q:{...q,correct:null,answer:null,source:null}):null,questions:admin?questions:undefined,history:admin?s.history:undefined}}
 function json(res,code,data){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
 async function body(req){let data='';for await(const c of req){data+=c;if(data.length>350000)throw Error('Request too large')}return data?JSON.parse(data):{}}
 function fail(res,code,msg){json(res,code,{error:msg})}
 function nextOpen(){s.phase='buzz';s.winner=null;s.deadline=null;s.answerRevealed=false}
-function correct(){if(s.phase!=='discuss'&&s.phase!=='grace')throw Error('No team is answering');const amount=s.questionIndex>=20?s.settings.finalPoints:s.settings.correctPoints;s.scores[s.winner-1]+=amount;s.history.push({question:s.questionIndex+1,team:s.winner,correct:true,points:amount});s.phase='result';s.deadline=null;s.answerRevealed=true}
-function wrong(){if(s.phase!=='discuss'&&s.phase!=='grace')throw Error('No team is answering');s.history.push({question:s.questionIndex+1,team:s.winner,correct:false,points:0});s.locked.push(s.winner);s.winner=null;s.deadline=null;if(s.locked.length>=3){s.phase='result';s.answerRevealed=true}else{s.phase='buzz';s.answerRevealed=false}}
+function correct(){if(s.phase!=='discuss'&&s.phase!=='grace')throw Error('No team is answering');const amount=s.questionIndex>=20?s.settings.finalPoints:s.settings.correctPoints;s.scores[s.winner-1]+=amount;s.history.push({question:s.questionIndex+1,team:s.winner,correct:true,points:amount});s.phase='result';s.deadline=null;s.answerRevealed=true;s.soundCue={id:s.soundCue.id+1,kind:'correct'}}
+function wrong(){if(s.phase!=='discuss'&&s.phase!=='grace')throw Error('No team is answering');s.history.push({question:s.questionIndex+1,team:s.winner,correct:false,points:0});s.locked.push(s.winner);s.winner=null;s.deadline=null;s.soundCue={id:s.soundCue.id+1,kind:'wrong'};if(s.locked.length>=3){s.phase='result';s.answerRevealed=true}else{s.phase='buzz';s.answerRevealed=false}}
 function hostAction(cmd,p){switch(cmd){
 case 'start':if(!questions.length)throw Error('No questions');s.phase='question';break;
 case 'open':if(!['question','buzz'].includes(s.phase))throw Error('Question not ready');nextOpen();break;
