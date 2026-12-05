@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qparams=new URLSearchParams(location.search),view=qparams.get('view')||'host',quickTeam=Number(qparams.get('team')||0);
 $('#nav-'+view)?.classList.add('active');
-let audioEnabled=false,audioCtx=null,lastAudibleWinner=null,flashTeam=0,flashExpires=0;
+let audioEnabled=false,audioCtx=null,lastAudibleWinner=null,lastSoundCueId=null,flashTeam=0,flashExpires=0;
 let state=null,hostKey=sessionStorage.getItem('hostKey')||'',teamToken=localStorage.getItem('teamToken')||'',teamNum=Number(localStorage.getItem('teamNum')||0),editorOpen=false,editIndex=0,shownClues=0,message='',statusKind='',lastPhase='',lastQ=-1,refreshing=false;
 const app=$('#app');
 const formData=id=>$(id)?.value||'';
@@ -10,7 +10,42 @@ function note(msg,kind=''){message=msg;statusKind=kind;render()}
 async function api(route,data=null,host=false,team=false){let opts={headers:{'Content-Type':'application/json'}};if(host)opts.headers['x-host-key']=hostKey;if(team)opts.headers.Authorization='Bearer '+teamToken;if(data!==null){opts.method='POST';opts.body=JSON.stringify(data)}const resp=await fetch('/api/'+route,opts);const out=await resp.json();if(!resp.ok)throw Error(out.error||'Request failed');return out}
 async function host(action,extra={}){try{state=await api('host',{action,...extra},true);message='';render()}catch(e){note(e.message,'error')}}
 function enableShowSound(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();audioEnabled=true;playShowTone('test');render()}catch(e){note('Audio unavailable: '+e.message,'error')}}
-function playShowTone(kind){if(!audioEnabled||!audioCtx)return;try{const time=audioCtx.currentTime; const notes=kind==='buzz'?[660,880,1100]:kind==='correct'?[523,659,784]:kind==='wrong'?[330,260]:[523,660];notes.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),at=time+i*0.09;o.type=kind==='wrong'?'sawtooth':'triangle';o.frequency.setValueAtTime(hz,at);g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.15,at+0.015);g.gain.exponentialRampToValueAtTime(0.0001,at+0.16);o.connect(g);g.connect(audioCtx.destination);o.start(at);o.stop(at+0.17)})}catch(e){console.warn(e)}}
+function playGameShowEffect(kind){
+  if(!audioEnabled||!audioCtx)return;
+  try{
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const ctx=audioCtx,t=ctx.currentTime+0.025;
+    function tone(hz,start,duration,shape='sawtooth',volume=0.24,endHz=hz){
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+      filter.type='lowpass';filter.frequency.value=shape==='sine'?5600:1800;
+      osc.type=shape;osc.frequency.setValueAtTime(hz,t+start);osc.frequency.exponentialRampToValueAtTime(Math.max(50,endHz),t+start+duration);
+      gain.gain.setValueAtTime(0.0001,t+start);gain.gain.exponentialRampToValueAtTime(volume,t+start+0.018);
+      gain.gain.setValueAtTime(volume*0.8,t+start+Math.max(0.02,duration-0.12));gain.gain.exponentialRampToValueAtTime(0.0001,t+start+duration);
+      osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(t+start);osc.stop(t+start+duration+0.01);
+    }
+    function clap(start,vol=0.16){
+      const dur=0.105,buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*dur),ctx.sampleRate),samples=buffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.pow(1-i/samples.length,1.7);
+      const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+      src.buffer=buffer;filter.type='bandpass';filter.frequency.value=1400+Math.random()*1600;filter.Q.value=0.7;
+      gain.gain.value=vol;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(t+start);
+    }
+    if(kind==='buzz'){
+      // Crisp arcade/game-show stinger: metallic rising alarm and a final low thump.
+      tone(370,0,0.28,'sawtooth',0.28,600);tone(550,0.14,0.37,'square',0.19,770);
+      tone(155,0.52,0.24,'triangle',0.27,90);
+    }else if(kind==='correct'){
+      // Triumphant bell cascade followed by an original applause effect.
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>{tone(f,i*0.135,0.42,'sine',0.19);tone(f*2,i*0.135,0.23,'sine',0.035)});
+      for(let i=0;i<35;i++)clap(0.8+i*0.052+Math.random()*0.045,0.075+Math.random()*0.09);
+    }else if(kind==='wrong'){
+      tone(310,0,0.45,'sawtooth',0.3,180);tone(185,0.4,0.52,'square',0.2,82);
+    }else{
+      tone(440,0,0.22,'sawtooth',0.23,660);tone(660,0.21,0.24,'sine',0.17);
+    }
+  }catch(e){console.warn('Game audio error',e)}
+}
+function playShowTone(kind){playGameShowEffect(kind)}
 function joinUrl(t){return location.origin+'/?view=team'+(t?'&team='+t:'')}
 function qrImage(t,size=180){const u=joinUrl(t);return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&format=png&margin=8&data=${encodeURIComponent(u)}`}
 function qrCards(size=160){return `<div class="grid3 qrgrid">${[1,2,3].map(t=>`<div class="qr-card"><strong>${esc(state.teamNames[t-1])}</strong><img alt="QR code to join ${esc(state.teamNames[t-1])}" src="${esc(qrImage(t,size))}"/><small>Captain: scan to join</small></div>`).join('')}</div>`}
@@ -41,6 +76,6 @@ function copyTeamLink(){navigator.clipboard?.writeText(joinUrl()).then(()=>note(
 function revealClue(){shownClues++;render()}
 function start(){render();const events=new EventSource('/api/events');events.onmessage=async e=>{try{const incoming=JSON.parse(e.data);if(view==='host'&&hostKey){try{state=await api('state',null,true)}catch{state=incoming}}else state=incoming;if(state.questionIndex!==lastQ){shownClues=0;lastQ=state.questionIndex;flashTeam=0;lastAudibleWinner=null}
         if(view==='screen'&&state.winner&&['discuss','grace'].includes(state.phase)&&state.winner!==lastAudibleWinner){lastAudibleWinner=state.winner;flashTeam=state.winner;flashExpires=Date.now()+3800;playShowTone('buzz');setTimeout(()=>{if(Date.now()>=flashExpires){flashTeam=0;render()}},3900)}
-        if(view==='screen'&&state.phase==='result'&&lastPhase!=='result'){playShowTone(state.locked.length===3?'wrong':'correct')}
+        if(view==='screen'&&state.soundCue){if(lastSoundCueId===null)lastSoundCueId=state.soundCue.id;else if(state.soundCue.id!==lastSoundCueId){lastSoundCueId=state.soundCue.id;playShowTone(state.soundCue.kind)}}
         lastPhase=state.phase;render()}catch(err){console.error(err)}};events.onerror=()=>{if(!state)note('Connection interrupted; reconnecting…','error')};setInterval(()=>{const n=remaining();const a=$('#countdown'),b=$('#team-countdown');if(a)a.textContent=n+'s';if(b)b.textContent=state?.deadline?n+'s':'—'},200)}
 start();
